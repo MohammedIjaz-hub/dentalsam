@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PureSmile Dental — Premium Dental Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --mint: #e8f5f0;
+  --mint-mid: #b8ddd0;
+  --mint-deep: #4aab89;
+  --mint-dark: #1e6b52;
+  --cream: #faf8f4;
+  --charcoal: #1c1c1c;
+  --gray-soft: #6b7280;
+  --gray-line: #e5e7eb;
+  --white: #ffffff;
+  --accent: #c9a96e;
+}
+
+html { scroll-behavior: smooth; }
+
+/* CURSOR */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+#cursor {
+  position: fixed; top: 0; left: 0;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--mint-deep);
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background 0.3s, opacity 0.3s;
+  mix-blend-mode: multiply;
+}
+#cursor-ring {
+  position: fixed; top: 0; left: 0;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1.5px solid var(--mint-deep);
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s cubic-bezier(0.16,1,0.3,1),
+              height 0.5s cubic-bezier(0.16,1,0.3,1),
+              border-color 0.3s, opacity 0.3s;
+  opacity: 0.5;
+}
+body:has(a:hover) #cursor,
+body:has(button:hover) #cursor { width: 6px; height: 6px; }
+body:has(a:hover) #cursor-ring,
+body:has(button:hover) #cursor-ring { width: 60px; height: 60px; opacity: 0.8; border-color: var(--mint-dark); }
+
+/* PAGE LOADER */
+#loader {
+  position: fixed; inset: 0; z-index: 9000;
+  background: var(--charcoal);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1.5rem;
+}
+#loader .l-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; font-weight: 300;
+  color: var(--white); letter-spacing: 0.05em;
+  opacity: 0; animation: loaderFade 0.6s 0.2s ease forwards;
+}
+#loader .l-logo span { color: var(--mint-deep); }
+#loader .l-bar-wrap {
+  width: 200px; height: 1px; background: rgba(255,255,255,0.15);
+  overflow: hidden;
+}
+#loader .l-bar {
+  height: 100%; width: 0; background: var(--mint-deep);
+  animation: loaderBar 1.4s 0.3s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes loaderFade { to { opacity: 1; } }
+@keyframes loaderBar { to { width: 100%; } }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 5%;
+  background: rgba(250,248,244,0);
+  backdrop-filter: blur(0px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.5s, backdrop-filter 0.5s, border-color 0.3s, padding 0.4s;
+}
+nav.scrolled {
+  background: rgba(250,248,244,0.94);
+  backdrop-filter: blur(16px);
+  border-color: var(--gray-line);
+  padding: 0.8rem 5%;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 500; letter-spacing: 0.02em;
+  color: var(--charcoal); text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-logo span { color: var(--mint-deep); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--gray-soft);
+  font-size: 0.88rem; font-weight: 400; letter-spacing: 0.04em;
+  position: relative; overflow: hidden;
+  display: inline-block;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -2px; left: 0;
+  width: 100%; height: 1px; background: var(--mint-deep);
+  transform: scaleX(0); transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.nav-links a:hover { color: var(--charcoal); }
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-cta {
+  background: var(--mint-dark); color: var(--white);
+  padding: 0.65rem 1.5rem; border-radius: 100px;
+  font-size: 0.88rem; font-weight: 500; letter-spacing: 0.03em;
+  text-decoration: none; position: relative; overflow: hidden;
+  display: inline-block;
+  transition: color 0.3s, transform 0.3s;
+}
+.nav-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--mint-deep);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  z-index: 0;
+}
+.nav-cta:hover::before { transform: scaleX(1); }
+.nav-cta:hover { transform: translateY(-2px); }
+.nav-cta span { position: relative; z-index: 1; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding-top: 80px; overflow: hidden;
+}
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5% 6% 5% 8%;
+}
+
+/* SPLIT TEXT ANIMATION */
+.split-line { overflow: hidden; }
+.split-line .inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.split-line.visible .inner { transform: translateY(0); }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--mint); color: var(--mint-dark);
+  padding: 0.4rem 1rem; border-radius: 100px;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 2rem; width: fit-content;
+  opacity: 0; transform: translateY(20px);
+  animation: springUp 0.8s 0.1s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+.hero-tag::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--mint-deep);
+  animation: pulse 2s 1s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  font-weight: 300; line-height: 1.08; letter-spacing: -0.01em;
+  margin-bottom: 1.5rem;
+}
+.hero-h1 em { font-style: italic; color: var(--mint-deep); }
+.hero-h1 .split-line .inner { transition-delay: 0.15s; }
+.hero-h1 .split-line:nth-child(2) .inner { transition-delay: 0.25s; }
+.hero-h1 .split-line:nth-child(3) .inner { transition-delay: 0.35s; }
+
+.hero-desc {
+  color: var(--gray-soft); font-size: 1.05rem; line-height: 1.75;
+  max-width: 420px; margin-bottom: 2.5rem;
+  opacity: 0; transform: translateY(20px);
+  animation: springUp 0.8s 0.55s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+.hero-btns {
+  display: flex; gap: 1rem; align-items: center;
+  opacity: 0; transform: translateY(20px);
+  animation: springUp 0.8s 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+/* MAGNETIC BUTTON */
+.btn-primary {
+  background: var(--charcoal); color: var(--white);
+  padding: 0.9rem 2rem; border-radius: 100px;
+  font-size: 0.9rem; font-weight: 500; text-decoration: none;
+  display: inline-block; position: relative; overflow: hidden;
+  transition: color 0.3s, transform 0.15s;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--mint-dark);
+  transform: translateY(101%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  z-index: 0; border-radius: 100px;
+}
+.btn-primary:hover::before { transform: translateY(0); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-outline {
+  color: var(--charcoal); font-size: 0.9rem; font-weight: 400;
+  text-decoration: none; display: flex; align-items: center; gap: 8px;
+  transition: color 0.3s;
+}
+.btn-outline:hover { color: var(--mint-deep); }
+.btn-outline .arrow {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid var(--gray-line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; transition: border-color 0.3s, background 0.3s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-outline:hover .arrow { border-color: var(--mint-deep); background: var(--mint); transform: rotate(45deg); }
+
+.hero-stats {
+  display: flex; gap: 2.5rem; margin-top: 3.5rem; padding-top: 2.5rem;
+  border-top: 1px solid var(--gray-line);
+  opacity: 0; transform: translateY(20px);
+  animation: springUp 0.8s 0.85s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 500; color: var(--charcoal);
+  line-height: 1; margin-bottom: 4px;
+}
+.stat-label { font-size: 0.78rem; color: var(--gray-soft); letter-spacing: 0.03em; }
+
+/* HERO RIGHT - MORPHING BG */
+.hero-right {
+  background: var(--mint);
+  position: relative; overflow: hidden;
+  opacity: 0; animation: fadeIn 1.2s 0.2s ease forwards;
+}
+.hero-morph {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.morph-svg { width: 70%; height: 70%; }
+.morph-path {
+  fill: var(--mint-deep); opacity: 0.15;
+  animation: morphShape 8s ease-in-out infinite;
+}
+@keyframes morphShape {
+  0%, 100% { d: path("M60,0 C100,0 120,30 120,60 C120,90 100,120 60,120 C30,120 0,100 0,60 C0,30 20,0 60,0"); }
+  25% { d: path("M60,5 C95,5 115,35 115,60 C115,88 92,115 60,115 C28,115 5,92 5,60 C5,35 25,5 60,5"); }
+  50% { d: path("M55,0 C95,2 122,32 120,65 C118,95 96,122 60,120 C28,118 0,92 2,58 C4,28 22,-2 55,0"); }
+  75% { d: path("M62,3 C98,5 118,38 116,66 C114,92 90,118 60,115 C30,112 4,90 5,62 C6,36 28,1 62,3"); }
+}
+
+/* Orbiting dots */
+.orbit-wrap {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.orbit {
+  position: absolute; border-radius: 50%;
+  border: 1px dashed rgba(30,107,82,0.2);
+}
+.orbit-1 { width: 200px; height: 200px; animation: spin 20s linear infinite; }
+.orbit-2 { width: 320px; height: 320px; animation: spin 30s linear infinite reverse; }
+.orbit-3 { width: 440px; height: 440px; animation: spin 45s linear infinite; }
+.orbit-dot {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--mint-deep); top: -4px; left: calc(50% - 4px);
+  opacity: 0.6;
+}
+.orbit-dot-2 {
+  position: absolute; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent); bottom: -2.5px; right: calc(50% - 2.5px);
+  opacity: 0.5;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.hero-card {
+  position: absolute; bottom: 48px; left: -28px;
+  background: var(--white); border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  display: flex; align-items: center; gap: 12px;
+  animation: floatCard 4s ease-in-out infinite;
+  backdrop-filter: blur(10px);
+}
+.card-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--mint-deep); flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(74,171,137,0.2);
+  animation: pingDot 2s ease-in-out infinite;
+}
+@keyframes pingDot {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(74,171,137,0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(74,171,137,0.05); }
+}
+.card-text p:first-child { font-size: 0.78rem; color: var(--gray-soft); margin-bottom: 2px; }
+.card-text p:last-child { font-size: 0.92rem; font-weight: 500; }
+
+.hero-badge {
+  position: absolute; top: 48px; right: 40px;
+  background: var(--white); border-radius: 50%;
+  width: 90px; height: 90px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+  animation: floatBadge 5s ease-in-out infinite;
+}
+.hero-badge .big { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; line-height: 1; }
+.hero-badge .small { font-size: 0.62rem; color: var(--gray-soft); letter-spacing: 0.04em; text-align: center; }
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  33% { transform: translateY(-8px) translateX(3px); }
+  66% { transform: translateY(-4px) translateX(-2px); }
+}
+@keyframes floatBadge {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* SCROLL INDICATOR */
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 8%;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--gray-soft); font-size: 0.78rem; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0; animation: fadeIn 1s 2s ease forwards;
+}
+.scroll-line {
+  width: 40px; height: 1px; background: var(--gray-line);
+  position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: ''; position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%; background: var(--mint-deep);
+  animation: scrollSlide 2s 2.5s ease-in-out infinite;
+}
+@keyframes scrollSlide {
+  to { left: 100%; }
+}
+
+/* SECTION REVEALS */
+.reveal-up {
+  opacity: 0; transform: translateY(50px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+              transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-up.visible { opacity: 1; transform: translateY(0); }
+.reveal-left {
+  opacity: 0; transform: translateX(-50px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+              transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(50px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+              transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.reveal-scale {
+  opacity: 0; transform: scale(0.9);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+              transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+[data-delay="1"] { transition-delay: 0.1s !important; }
+[data-delay="2"] { transition-delay: 0.2s !important; }
+[data-delay="3"] { transition-delay: 0.3s !important; }
+[data-delay="4"] { transition-delay: 0.4s !important; }
+[data-delay="5"] { transition-delay: 0.5s !important; }
+[data-delay="6"] { transition-delay: 0.6s !important; }
+
+/* SERVICES */
+.services { padding: 7rem 8%; }
+.section-label {
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--mint-deep); margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  font-weight: 300; line-height: 1.15; margin-bottom: 3.5rem;
+}
+.section-title em { font-style: italic; color: var(--mint-deep); }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+  background: var(--gray-line); border: 1.5px solid var(--gray-line);
+  border-radius: 20px; overflow: hidden;
+}
+.service-card {
+  background: var(--white); padding: 2.5rem;
+  position: relative; overflow: hidden;
+  transition: background 0.4s;
+  cursor: default;
+}
+/* Ripple fill on hover */
+.service-card::before {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 0; background: var(--mint);
+  transition: height 0.5s cubic-bezier(0.4,0,0.2,1);
+  z-index: 0;
+}
+.service-card:hover::before { height: 100%; }
+.service-card > * { position: relative; z-index: 1; }
+
+.service-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  height: 3px; width: 0; background: var(--mint-deep);
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  z-index: 2;
+}
+.service-card:hover::after { width: 100%; }
+
+.service-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--mint); display: flex; align-items: center; justify-content: center;
+  margin-bottom: 1.5rem; font-size: 1.4rem;
+  transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), background 0.4s;
+}
+.service-card:hover .service-icon { transform: scale(1.15) rotate(-5deg); background: var(--white); }
+
+.service-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 500; margin-bottom: 0.75rem;
+  transition: color 0.3s;
+}
+.service-desc { font-size: 0.88rem; color: var(--gray-soft); line-height: 1.7; transition: color 0.3s; }
+.service-card:hover .service-desc { color: var(--mint-dark); }
+
+/* ABOUT */
+.about {
+  padding: 7rem 8%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+  align-items: center;
+  background: var(--charcoal); color: var(--white);
+  overflow: hidden; position: relative;
+}
+.about::before {
+  content: ''; position: absolute;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,171,137,0.08) 0%, transparent 70%);
+  top: -200px; right: -100px; pointer-events: none;
+}
+
+.about-img-wrap { position: relative; }
+.about-img-box {
+  width: 100%; aspect-ratio: 4/5; border-radius: 24px;
+  background: linear-gradient(135deg, #2a4a3e 0%, #1a3028 100%);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+}
+.about-img-box svg { opacity: 0.18; }
+/* Shimmer overlay */
+.about-img-box::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(74,171,137,0.15) 100%);
+  animation: shimmer 4s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.about-float-box {
+  position: absolute; bottom: -24px; right: -24px;
+  background: var(--mint-deep); color: var(--white);
+  border-radius: 20px; padding: 1.5rem;
+  min-width: 180px;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.about-float-box:hover { transform: scale(1.05) rotate(1deg); }
+.about-float-box .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; font-weight: 500; line-height: 1;
+}
+.about-float-box .lbl { font-size: 0.8rem; opacity: 0.8; margin-top: 4px; }
+.about-content .section-label { color: var(--mint-mid); }
+.about-content .section-title { color: var(--white); margin-bottom: 1.5rem; }
+.about-desc { color: rgba(255,255,255,0.65); line-height: 1.85; margin-bottom: 2rem; font-size: 0.95rem; }
+
+.about-checks { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; }
+.about-checks li {
+  display: flex; align-items: center; gap: 10px;
+  color: rgba(255,255,255,0.8); font-size: 0.9rem;
+  transform: translateX(-20px); opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), opacity 0.6s ease;
+}
+.about-checks li.visible { transform: translateX(0); opacity: 1; }
+.about-checks li::before {
+  content: '✓'; width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+  background: var(--mint-deep); font-size: 0.7rem; color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  line-height: 22px; text-align: center;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+.about-checks li.visible::before { animation: checkPop 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.btn-light {
+  background: var(--white); color: var(--charcoal);
+  padding: 0.9rem 2rem; border-radius: 100px;
+  font-size: 0.9rem; font-weight: 500; text-decoration: none;
+  display: inline-block; position: relative; overflow: hidden;
+  transition: color 0.3s, transform 0.3s;
+}
+.btn-light::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--mint);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.btn-light:hover::before { transform: scaleX(1); }
+.btn-light:hover { transform: translateY(-2px); }
+.btn-light span { position: relative; z-index: 1; }
+
+/* PROCESS */
+.process { padding: 7rem 8%; background: var(--white); }
+.process-header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 4rem;
+}
+.process-steps {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  position: relative;
+}
+/* Animated connecting line */
+.process-line {
+  position: absolute; top: 27px; left: 10%; right: 10%;
+  height: 1px; background: var(--gray-line); overflow: hidden;
+}
+.process-line-fill {
+  height: 100%; width: 0; background: var(--mint-deep);
+  transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+.process-line-fill.visible { width: 100%; }
+
+.step {
+  display: flex; flex-direction: column; align-items: flex-start;
+  position: relative; z-index: 1;
+}
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--cream); border: 1.5px solid var(--gray-line);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 500;
+  margin-bottom: 1.5rem;
+  transition: background 0.4s, border-color 0.4s, transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.step:hover .step-num {
+  background: var(--mint); border-color: var(--mint-mid);
+  transform: scale(1.15);
+}
+.step-name {
+  font-weight: 500; margin-bottom: 0.5rem; font-size: 1rem;
+  transition: color 0.3s;
+}
+.step:hover .step-name { color: var(--mint-deep); }
+.step-desc { font-size: 0.85rem; color: var(--gray-soft); line-height: 1.65; }
+
+/* COUNTER ANIMATION */
+.count-up { display: inline-block; }
+
+/* TESTIMONIALS */
+.testimonials { padding: 7rem 8%; background: var(--cream); overflow: hidden; }
+
+.testi-track-wrap {
+  margin-top: 3.5rem;
+  overflow: hidden; position: relative;
+}
+.testi-track-wrap::before,
+.testi-track-wrap::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 120px;
+  z-index: 2; pointer-events: none;
+}
+.testi-track-wrap::before { left: 0; background: linear-gradient(90deg, var(--cream), transparent); }
+.testi-track-wrap::after { right: 0; background: linear-gradient(-90deg, var(--cream), transparent); }
+
+.testi-track {
+  display: flex; gap: 1.5rem;
+  animation: testimonialScroll 30s linear infinite;
+  width: max-content;
+}
+.testi-track:hover { animation-play-state: paused; }
+@keyframes testimonialScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.testi-card {
+  background: var(--white); border-radius: 20px;
+  padding: 2rem; border: 1px solid var(--gray-line);
+  min-width: 340px; flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s;
+}
+.testi-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 50px rgba(0,0,0,0.07); }
+.stars { color: var(--accent); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 1rem; }
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 400; line-height: 1.6;
+  color: var(--charcoal); margin-bottom: 1.5rem; font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 10px; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem; font-weight: 500; color: var(--white); flex-shrink: 0;
+}
+.testi-name { font-size: 0.9rem; font-weight: 500; }
+.testi-role { font-size: 0.78rem; color: var(--gray-soft); }
+
+/* APPOINTMENT */
+.appointment {
+  padding: 6rem 8%; background: var(--mint-dark); color: var(--white);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  position: relative; overflow: hidden;
+}
+.appointment::after {
+  content: ''; position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  border: 1px dashed rgba(255,255,255,0.08);
+  bottom: -200px; right: -100px; pointer-events: none;
+  animation: spin 40s linear infinite;
+}
+.appt-left .section-label { color: var(--mint-mid); }
+.appt-left .section-title { color: var(--white); margin-bottom: 1rem; font-size: clamp(2rem, 3vw, 2.8rem); }
+.appt-left p { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.8; }
+.appt-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.appt-form input,
+.appt-form select,
+.appt-form textarea {
+  width: 100%; padding: 0.9rem 1.1rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px; color: var(--white);
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.appt-form input::placeholder,
+.appt-form textarea::placeholder { color: rgba(255,255,255,0.4); }
+.appt-form select { color: rgba(255,255,255,0.7); }
+.appt-form select option { color: var(--charcoal); background: var(--white); }
+.appt-form input:focus,
+.appt-form select:focus,
+.appt-form textarea:focus {
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.14);
+  transform: translateY(-1px);
+}
+.appt-form textarea { resize: none; height: 90px; }
+
+.btn-submit {
+  background: var(--white); color: var(--mint-dark);
+  padding: 1rem 2rem; border-radius: 100px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+  border: none; cursor: none; width: 100%; margin-top: 0.5rem;
+  position: relative; overflow: hidden;
+  transition: color 0.3s, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-submit::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--mint); transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.btn-submit:hover::before { transform: translateX(0); }
+.btn-submit:hover { transform: translateY(-2px); }
+.btn-submit span { position: relative; z-index: 1; }
+
+/* FOOTER */
+footer {
+  background: var(--charcoal); color: rgba(255,255,255,0.6);
+  padding: 3.5rem 8% 2rem;
+}
+.footer-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 2rem;
+}
+.footer-brand .nav-logo { color: var(--white); display: block; margin-bottom: 0.75rem; }
+.footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 240px; }
+.footer-col h4 { color: var(--white); font-size: 0.88rem; font-weight: 500; margin-bottom: 1rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-col ul a {
+  color: rgba(255,255,255,0.5); font-size: 0.85rem; text-decoration: none;
+  position: relative; display: inline-block;
+  transition: color 0.3s, transform 0.3s;
+}
+.footer-col ul a::after {
+  content: ''; position: absolute; bottom: -1px; left: 0;
+  width: 0; height: 1px; background: var(--mint-deep);
+  transition: width 0.3s ease;
+}
+.footer-col ul a:hover { color: var(--white); transform: translateX(4px); }
+.footer-col ul a:hover::after { width: 100%; }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem;
+}
+
+/* MOBILE NAV */
+.nav-toggle {
+  display: none; background: none; border: none; cursor: none;
+  flex-direction: column; gap: 5px;
+}
+.nav-toggle span { width: 24px; height: 1.5px; background: var(--charcoal); transition: all 0.4s cubic-bezier(0.4,0,0.2,1); display: block; }
+.nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* ANIMATIONS */
+@keyframes springUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { height: 320px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .appointment { grid-template-columns: 1fr; }
+  .footer-top { flex-direction: column; gap: 2rem; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-links.open {
+    display: flex; flex-direction: column;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: rgba(250,248,244,0.98); padding: 2rem 5%;
+    border-bottom: 1px solid var(--gray-line);
+    backdrop-filter: blur(16px);
+    animation: slideDown 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .nav-toggle { display: flex; }
+  .form-row { grid-template-columns: 1fr; }
+  .process-steps { position: relative; }
+  .process-line { display: none; }
+  .process-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- PAGE LOADER -->
+<div id="loader">
+  <div class="l-logo">Pure<span>Smile</span></div>
+  <div class="l-bar-wrap"><div class="l-bar"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Pure<span>Smile</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="#appointment" class="nav-cta"><span>Book Appointment</span></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Premium Dental Care</div>
+    <h1 class="hero-h1" id="heroTitle">
+      <span class="split-line"><span class="inner">Your smile,</span></span>
+      <span class="split-line"><span class="inner"><em>perfected</em></span></span>
+      <span class="split-line"><span class="inner">with care.</span></span>
+    </h1>
+    <p class="hero-desc">We combine advanced dentistry with a gentle touch to give you the confident, healthy smile you deserve — in a calm, welcoming environment.</p>
+    <div class="hero-btns">
+      <a href="#appointment" class="btn-primary"><span>Book a Visit</span></a>
+      <a href="#services" class="btn-outline">Our Services <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num"><span class="count-up" data-target="12000" data-suffix="k+">0</span></div>
+        <div class="stat-label">Happy patients</div>
+      </div>
+      <div>
+        <div class="stat-num"><span class="count-up" data-target="18" data-suffix="yr">0</span></div>
+        <div class="stat-label">Experience</div>
+      </div>
+      <div>
+        <div class="stat-num"><span class="count-up" data-target="99" data-suffix="%">0</span></div>
+        <div class="stat-label">Satisfaction rate</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-morph">
+      <svg class="morph-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <path class="morph-path" d="M60,0 C100,0 120,30 120,60 C120,90 100,120 60,120 C30,120 0,100 0,60 C0,30 20,0 60,0"/>
+      </svg>
+    </div>
+    <div class="orbit-wrap">
+      <div class="orbit orbit-1"><div class="orbit-dot"></div><div class="orbit-dot-2"></div></div>
+      <div class="orbit orbit-2"><div class="orbit-dot"></div></div>
+      <div class="orbit orbit-3"><div class="orbit-dot-2"></div></div>
+    </div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+      <svg width="200" height="240" viewBox="0 0 200 240" fill="none" style="opacity:0.15">
+        <path d="M100 20C70 20 45 45 45 75C45 95 55 110 60 130C65 150 68 175 80 175C92 175 95 155 100 155C105 155 108 175 120 175C132 175 135 150 140 130C145 110 155 95 155 75C155 45 130 20 100 20Z" fill="#1e6b52"/>
+        <path d="M85 20V80M100 15V85M115 20V80" stroke="#1e6b52" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+      </svg>
+    </div>
+    <div class="hero-card">
+      <div class="card-dot"></div>
+      <div class="card-text">
+        <p>Next Available</p>
+        <p>Tomorrow, 10:00 AM</p>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="big">★4.9</div>
+      <div class="small">Google<br>Reviews</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="reveal-up">
+    <div class="section-label">What we offer</div>
+    <h2 class="section-title">Comprehensive care<br>for every <em>smile</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal-up" data-delay="1">
+      <div class="service-icon">🦷</div>
+      <div class="service-name">General Dentistry</div>
+      <p class="service-desc">Routine checkups, cleanings, fillings, and preventive care to maintain your oral health at its best.</p>
+    </div>
+    <div class="service-card reveal-up" data-delay="2">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Teeth Whitening</div>
+      <p class="service-desc">Professional in-office and take-home whitening treatments for a brighter, more radiant smile.</p>
+    </div>
+    <div class="service-card reveal-up" data-delay="3">
+      <div class="service-icon">🪥</div>
+      <div class="service-name">Orthodontics</div>
+      <p class="service-desc">Clear aligners and traditional braces to straighten your teeth discreetly and comfortably.</p>
+    </div>
+    <div class="service-card reveal-up" data-delay="4">
+      <div class="service-icon">🔬</div>
+      <div class="service-name">Dental Implants</div>
+      <p class="service-desc">Permanent, natural-looking tooth replacements that restore function and confidence.</p>
+    </div>
+    <div class="service-card reveal-up" data-delay="5">
+      <div class="service-icon">💎</div>
+      <div class="service-name">Veneers</div>
+      <p class="service-desc">Porcelain veneers crafted to perfection — correcting shape, color, and alignment instantly.</p>
+    </div>
+    <div class="service-card reveal-up" data-delay="6">
+      <div class="service-icon">😴</div>
+      <div class="service-name">Sedation Dentistry</div>
+      <p class="service-desc">Anxiety-free dental care with safe, effective sedation options for every comfort level.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img-wrap reveal-left">
+    <div class="about-img-box">
+      <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="60" r="35" fill="#4aab89"/>
+        <path d="M40 170c0-33.1 26.9-60 60-60s60 26.9 60 60" fill="#4aab89"/>
+      </svg>
+    </div>
+    <div class="about-float-box">
+      <div class="num">18+</div>
+      <div class="lbl">Years of Excellence</div>
+    </div>
+  </div>
+  <div class="about-content reveal-right">
+    <div class="section-label">Who we are</div>
+    <h2 class="section-title">Dentistry built on <em>trust</em> and expertise</h2>
+    <p class="about-desc">At PureSmile, we believe great dental care goes beyond the chair. Our team of specialist dentists combines clinical excellence with genuine compassion — because your comfort matters as much as your health.</p>
+    <ul class="about-checks" id="aboutChecks">
+      <li>Board-certified specialist dentists</li>
+      <li>State-of-the-art digital X-ray technology</li>
+      <li>Same-day emergency appointments</li>
+      <li>Flexible payment and insurance plans</li>
+    </ul>
+    <a href="#appointment" class="btn-light"><span>Meet the Team</span></a>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <div class="reveal-up">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Simple steps to<br>your <em>best smile</em></h2>
+    </div>
+    <a href="#appointment" class="btn-primary reveal-up" data-delay="2" style="white-space:nowrap;"><span>Start Today</span></a>
+  </div>
+  <div class="process-steps">
+    <div class="process-line"><div class="process-line-fill" id="processLine"></div></div>
+    <div class="step reveal-up" data-delay="1">
+      <div class="step-num">01</div>
+      <div class="step-name">Book Online</div>
+      <p class="step-desc">Choose your service and preferred time slot in under 2 minutes — no phone calls needed.</p>
+    </div>
+    <div class="step reveal-up" data-delay="2">
+      <div class="step-num">02</div>
+      <div class="step-name">Consultation</div>
+      <p class="step-desc">We listen to your concerns, review your history, and create a personalised care plan.</p>
+    </div>
+    <div class="step reveal-up" data-delay="3">
+      <div class="step-num">03</div>
+      <div class="step-name">Treatment</div>
+      <p class="step-desc">Our specialists carry out your treatment with precision, care, and the latest technology.</p>
+    </div>
+    <div class="step reveal-up" data-delay="4">
+      <div class="step-num">04</div>
+      <div class="step-name">Follow-up</div>
+      <p class="step-desc">We stay in touch with reminders, aftercare tips, and check-ins to keep your smile thriving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="reveal-up">
+    <div class="section-label">Patient stories</div>
+    <h2 class="section-title">Words from our<br><em>happy patients</em></h2>
+  </div>
+  <div class="testi-track-wrap">
+    <div class="testi-track" id="testiTrack">
+      <!-- Cards duplicated in JS for infinite scroll -->
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="appointment" id="appointment">
+  <div class="appt-left reveal-left">
+    <div class="section-label">Get started</div>
+    <h2 class="section-title">Book your <em>appointment</em></h2>
+    <p>Ready for your best smile? Fill in the form and our team will confirm your appointment within one hour during working hours.</p>
+  </div>
+  <form class="appt-form reveal-right" onsubmit="handleForm(event)">
+    <div class="form-row">
+      <input type="text" placeholder="First name" required>
+      <input type="text" placeholder="Last name" required>
+    </div>
+    <input type="email" placeholder="Email address" required>
+    <input type="tel" placeholder="Phone number">
+    <select required>
+      <option value="" disabled selected>Select a service</option>
+      <option>General Checkup</option>
+      <option>Teeth Whitening</option>
+      <option>Orthodontics</option>
+      <option>Dental Implants</option>
+      <option>Veneers</option>
+      <option>Sedation Dentistry</option>
+    </select>
+    <input type="date">
+    <textarea placeholder="Any concerns or notes? (optional)"></textarea>
+    <button type="submit" class="btn-submit"><span>Request Appointment →</span></button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top reveal-up">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Pure<span>Smile</span></a>
+      <p>Premium dental care for the whole family — in a calm, welcoming space.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">General Dentistry</a></li>
+        <li><a href="#">Whitening</a></li>
+        <li><a href="#">Orthodontics</a></li>
+        <li><a href="#">Implants</a></li>
+        <li><a href="#">Veneers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Clinic</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">123 Smile Street</a></li>
+        <li><a href="#">hello@puresmile.com</a></li>
+        <li><a href="#">+1 (555) 012-3456</a></li>
+        <li><a href="#">Mon–Sat: 8am–6pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 PureSmile Dental. All rights reserved.</span>
+    <span>Privacy Policy · Terms</span>
+  </div>
+</footer>
+
+<script>
+// PAGE LOADER
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    loader.style.opacity = '0';
+    loader.style.transform = 'translateY(-20px)';
+    setTimeout(() => { loader.style.display = 'none'; initHeroLines(); }, 600);
+  }, 1800);
+});
+
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// NAV TOGGLE
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  navToggle.classList.toggle('open');
+});
+
+// HERO SPLIT TEXT
+function initHeroLines() {
+  document.querySelectorAll('.split-line').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), i * 120);
+  });
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// INTERSECTION OBSERVER — REVEALS
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale')
+  .forEach(el => revealObs.observe(el));
+
+// PROCESS LINE
+const lineObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { document.getElementById('processLine').classList.add('visible'); lineObs.disconnect(); }
+  });
+}, { threshold: 0.5 });
+const pl = document.getElementById('processLine');
+if (pl) lineObs.observe(pl.closest('.process-steps'));
+
+// ABOUT CHECKS STAGGER
+const checkObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('li').forEach((li, i) => {
+        setTimeout(() => li.classList.add('visible'), i * 120 + 300);
+      });
+      checkObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+const checks = document.getElementById('aboutChecks');
+if (checks) checkObs.observe(checks);
+
+// COUNT UP
+function countUp(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 1800;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    let val = Math.round(eased * target);
+    if (target >= 1000) val = (val / 1000).toFixed(0) + suffix;
+    else val = val + suffix;
+    el.textContent = val;
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+const countObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.count-up').forEach(countUp);
+      countObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+const statsEl = document.querySelector('.hero-stats');
+if (statsEl) countObs.observe(statsEl);
+
+// TESTIMONIALS — infinite carousel
+const testimonials = [
+  { text: "I used to dread the dentist. PureSmile completely changed that. The team is so warm and the results speak for themselves.", author: "Sarah A.", role: "Teeth Whitening", initials: "SA", color: "#4aab89" },
+  { text: "Got my implants here and couldn't be happier. Explained everything clearly, no surprises, and the result is so natural.", author: "Marcus R.", role: "Dental Implants", initials: "MR", color: "#c9a96e" },
+  { text: "My veneers look incredible. I smile in photos now — something I hadn't done in years. Truly life-changing work.", author: "Priya L.", role: "Porcelain Veneers", initials: "PL", color: "#7c6b9e" },
+  { text: "The whitening treatment was painless and fast. My teeth are noticeably brighter and I keep getting compliments.", author: "James T.", role: "Whitening", initials: "JT", color: "#4a7aab" },
+  { text: "Switched to PureSmile for my family after years at another clinic. The difference in care and technology is remarkable.", author: "Olivia K.", role: "Family Dentistry", initials: "OK", color: "#ab4a70" },
+  { text: "Sedation dentistry changed my life. I've had so much anxiety about dental visits but now I actually keep appointments.", author: "David M.", role: "Sedation Dentistry", initials: "DM", color: "#6aab4a" },
+];
+
+const track = document.getElementById('testiTrack');
+if (track) {
+  const all = [...testimonials, ...testimonials]; // duplicate for loop
+  all.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'testi-card';
+    card.innerHTML = `
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">"${t.text}"</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:${t.color}">${t.initials}</div>
+        <div>
+          <div class="testi-name">${t.author}</div>
+          <div class="testi-role">${t.role}</div>
+        </div>
+      </div>`;
+    track.appendChild(card);
+  });
+}
+
+// PARALLAX HERO
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const heroLeft = document.querySelector('.hero-left');
+  const heroRight = document.querySelector('.hero-right');
+  if (heroLeft && scrolled < window.innerHeight) {
+    heroLeft.style.transform = `translateY(${scrolled * 0.12}px)`;
+    heroRight.style.transform = `translateY(${scrolled * 0.06}px)`;
+  }
+});
+
+// MAGNETIC BUTTONS
+document.querySelectorAll('.btn-primary, .nav-cta, .btn-submit').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    btn.style.transform = `translate(${dx * 0.15}px, ${dy * 0.25}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+  });
+});
+
+// FORM
+function handleForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit span');
+  btn.textContent = '✓ Request Sent!';
+  btn.parentElement.style.background = '#4aab89';
+  btn.parentElement.style.color = '#fff';
+  setTimeout(() => {
+    btn.textContent = 'Request Appointment →';
+    btn.parentElement.style.background = '';
+    btn.parentElement.style.color = '';
+    e.target.reset();
+  }, 3000);
+}
+
+// STAGGER SERVICE CARDS ON SCROLL
+const serviceObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const cards = e.target.querySelectorAll('.service-card');
+      cards.forEach((c, i) => {
+        setTimeout(() => c.classList.add('visible'), i * 80);
+      });
+      serviceObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+const sg = document.querySelector('.services-grid');
+if (sg) serviceObs.observe(sg);
+</script>
+</body>
+</html>
